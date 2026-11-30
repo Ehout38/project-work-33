@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Shop</title>
+    <link rel="stylesheet" href="~/style.css" />
+</head>
+<body>
+    <header><a href="/Product">Products</a><a href="/Category">Categories</a></header>
+    <main>
+        @if (TempData["Error"] is string error) { <p class="error">@error</p> }
+        @RenderBody()
+    </main>
+</body>
+</html>
