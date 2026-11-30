@@ -1,0 +1,44 @@
+@model ProductPage
+<h1>Products</h1>
+<h2>Add a product</h2>
+<form asp-action="Create" method="post" class="row">
+    <input name="Name" placeholder="Name" required maxlength="120" />
+    <input name="Description" placeholder="Description" maxlength="500" />
+    <input name="Price" type="number" min="0" max="1000000" step="0.01" placeholder="Price" required />
+    <select name="CategoryId" required>
+        @foreach (var category in Model.Categories) { <option value="@category.Id">@category.Name</option> }
+    </select>
+    <button type="submit">Add</button>
+</form>
+<h2>Edit products together</h2>
+@foreach (var product in Model.Products)
+{
+    <form id="delete-@product.Id" asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@product.Id" />
+    </form>
+}
+<form asp-action="BulkUpdate" method="post">
+    <table>
+        <thead><tr><th>Name</th><th>Description</th><th>Price</th><th>Category</th><th></th></tr></thead>
+        <tbody>
+        @for (var i = 0; i < Model.Products.Count; i++)
+        {
+            var product = Model.Products[i];
+            <tr>
+                <td><input type="hidden" name="items[@i].Id" value="@product.Id" /><input name="items[@i].Name" value="@product.Name" required maxlength="120" /></td>
+                <td><input name="items[@i].Description" value="@product.Description" maxlength="500" /></td>
+                <td><input name="items[@i].Price" type="number" min="0" max="1000000" step="0.01" value="@product.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" required /></td>
+                <td><select name="items[@i].CategoryId">
+                @foreach (var category in Model.Categories)
+                {
+                    if (category.Id == product.CategoryId) { <option value="@category.Id" selected>@category.Name</option> }
+                    else { <option value="@category.Id">@category.Name</option> }
+                }
+                </select></td>
+                <td><button type="submit" form="delete-@product.Id" class="danger">Delete</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Products.Count > 0) { <button type="submit">Save all products</button> }
+</form>
