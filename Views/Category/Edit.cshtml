@@ -1,0 +1,9 @@
+@model CategoryEdit
+<h1>Edit category</h1>
+<form asp-action="Edit" method="post" class="row">
+    <input type="hidden" asp-for="Id" />
+    <input asp-for="Name" required maxlength="80" />
+    <button type="submit">Save</button>
+</form>
+<div asp-validation-summary="All" class="error"></div>
+<a asp-action="Index">Back</a>
