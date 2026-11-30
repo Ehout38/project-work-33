@@ -1,0 +1,29 @@
+@model List<Category>
+<h1>Categories</h1>
+<form asp-action="Create" method="post" class="row">
+    <input name="Name" placeholder="New category" required maxlength="80" />
+    <button type="submit">Add</button>
+</form>
+@foreach (var category in Model)
+{
+    <form id="delete-@category.Id" asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@category.Id" />
+    </form>
+}
+<h2>Edit categories together</h2>
+<form asp-action="BulkUpdate" method="post">
+    <table>
+        <thead><tr><th>Name</th><th>Edit</th><th>Delete</th></tr></thead>
+        <tbody>
+        @for (var i = 0; i < Model.Count; i++)
+        {
+            <tr>
+                <td><input type="hidden" name="items[@i].Id" value="@Model[i].Id" /><input name="items[@i].Name" value="@Model[i].Name" required maxlength="80" /></td>
+                <td><a asp-action="Edit" asp-route-id="@Model[i].Id">Edit one</a></td>
+                <td><button type="submit" form="delete-@Model[i].Id" class="danger">Delete</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Count > 0) { <button type="submit">Save all categories</button> }
+</form>
